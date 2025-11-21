@@ -1,3 +1,69 @@
+<h1>CRUD de Categorias com Laravel, Docker e MySQL</h1>
+
+Projeto avaliativo com foco em Backend utilizando Laravel, Docker e MySQL, implementando CRUD simples de Categorias.
+
+<h2>Pré-requisitos</h2>
+
+- Docker Desktop instalado e em execução
+- Git
+
+<h2>Como executar</h2>
+
+1. Clonar este repositório:
+
+```
+git clone https://github.com/MarlonMachado96/CRUD-de-Categorias-com-Laravel-Docker-e-MySQL.git
+cd CRUD-de-Categorias-com-Laravel-Docker-e-MySQL
+```
+
+2. Subir os serviços com Docker:
+
+```
+docker compose up -d
+```
+
+3. Instalar dependências e preparar a aplicação (dentro do container `app`):
+
+```
+docker compose exec app composer install
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
+
+4. Acessar no navegador:
+
+- Aplicação: `http://localhost:8080/`
+- CRUD de Categorias: `http://localhost:8080/categories`
+
+<h2>Banco de dados</h2>
+
+- Serviço Docker: `db`
+- Configuração em `.env.example`:
+  - `DB_CONNECTION=mysql`
+  - `DB_HOST=db`
+  - `DB_PORT=3306`
+  - `DB_DATABASE=laravel`
+  - `DB_USERNAME=laravel`
+  - `DB_PASSWORD=secret`
+- Porta exposta no host: `3307` (para conexão externa, use `127.0.0.1:3307`)
+
+<h2>CRUD de Categorias</h2>
+
+- Model: `app/Models/Category.php`
+- Migration: `database/migrations/2025_11_20_000001_create_categories_table.php`
+- Controller: `app/Http/Controllers/CategoryController.php`
+- Rotas: `routes/web.php` (import em `routes/web.php:4` e `Route::resource('categories', CategoryController::class);`)
+- Views: `resources/views/categories/index.blade.php`, `create.blade.php`, `edit.blade.php`
+
+<h2>Observações</h2>
+
+- Não versionar `.env`, `vendor/` e arquivos gerados; usar `.env.example`.
+- Nginx exposto em `8080` para evitar conflitos de porta.
+
+<hr />
+
+Documentação original do Laravel segue abaixo para referência.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
